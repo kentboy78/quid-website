@@ -1,0 +1,138 @@
+---
+const features = [
+  {
+    emoji: '📄',
+    title: 'Smart invoicing',
+    body: 'Create professional invoices in seconds. Send via Gmail, set payment terms, and let Quid chase overdue accounts automatically with polite reminders.',
+    color: '#e8892b',
+    bg: 'rgba(232, 137, 43, 0.1)',
+  },
+  {
+    emoji: '💰',
+    title: 'Expense tracking',
+    body: 'Log expenses by quarter with categories, amounts, and supplier details. GST-optional — if you\'re not registered, it just works without the extra fields.',
+    color: '#6f8cab',
+    bg: 'rgba(111, 140, 171, 0.1)',
+  },
+  {
+    emoji: '📊',
+    title: 'BAS dashboard',
+    body: 'Your Business Activity Statement, calculated in real time. GST collected, GST paid, net amount. Ready to lodge with the ATO each quarter.',
+    color: '#2dd4a7',
+    bg: 'rgba(45, 212, 167, 0.1)',
+  },
+  {
+    emoji: '🏦',
+    title: 'Bank import',
+    body: 'Upload your bank CSV and let Quid\'s AI suggest categories for each transaction. Review, confirm, and move on. No manual matching required.',
+    color: '#e8892b',
+    bg: 'rgba(232, 137, 43, 0.1)',
+  },
+  {
+    emoji: '🚗',
+    title: 'Vehicle trip logging',
+    body: 'Log business kilometres using the ATO\'s cents-per-km method (88c/km for FY2024-25). Auto-calculate deductions and export to your tax return.',
+    color: '#6f8cab',
+    bg: 'rgba(111, 140, 171, 0.1)',
+  },
+  {
+    emoji: '🧾',
+    title: 'AI receipt scanning',
+    body: 'Take a photo, drop it in Google Drive, and Quid reads it automatically. Powered by Gemini Vision, it extracts vendor, amount, date, and GST.',
+    color: '#2dd4a7',
+    bg: 'rgba(45, 212, 167, 0.1)',
+  },
+  {
+    emoji: '📈',
+    title: 'Reports and Tax Pack',
+    body: 'Profit and loss, BAS export, tax-ready reports. Everything your accountant needs at year end, packaged in one download.',
+    color: '#e8892b',
+    bg: 'rgba(232, 137, 43, 0.1)',
+  },
+  {
+    emoji: '🔗',
+    title: 'Client payment pages',
+    body: 'Share a link and clients pay directly via Stripe. No chasing, no bank transfer mix-ups. Payments are reconciled automatically.',
+    color: '#6f8cab',
+    bg: 'rgba(111, 140, 171, 0.1)',
+  },
+  {
+    emoji: '☁️',
+    title: 'Auto backups',
+    body: 'Weekly automated backups to Google Drive. All your financial records are safe, versioned, and retrievable at any time.',
+    color: '#2dd4a7',
+    bg: 'rgba(45, 212, 167, 0.1)',
+  },
+];
+---
+<section id="features" class="features-section">
+  <div class="wrap">
+    <div class="features-header" data-animate>
+      <div class="pill">Features</div>
+      <h2>Everything a sole trader needs.<br/><span class="grad">Nothing they don't.</span></h2>
+      <p>Nine purpose-built features covering every corner of your bookkeeping, designed to take five minutes instead of fifty.</p>
+    </div>
+
+    <div class="features-grid">
+      {features.map((f, i) => (
+        <div class="feat-card" data-animate data-delay={String((i % 3) + 1)}>
+          <div class="feat-icon" style={`background: ${f.bg};`}>
+            <span style={`font-size: 22px; line-height: 1;`}>{f.emoji}</span>
+          </div>
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features-section {
+    padding: 100px 0;
+  }
+  .features-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .features-header h2 {
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: #e8edf3;
+    margin-bottom: 16px;
+  }
+  .features-header p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: #8b9bb4;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .feat-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #e8edf3;
+    margin-bottom: 8px;
+  }
+  .feat-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #8b9bb4;
+  }
+  @media (max-width: 900px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 540px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .features-section { padding: 72px 0; }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+const faqs = [
+  {
+    q: 'Is Quid really Australian-made?',
+    a: 'Yes. Quid was built in Australia, by an Australian, for Australian sole traders. It uses ATO-compliant BAS calculations, the ATO cents-per-km rate for vehicle deductions, and reports in AUD by default.',
+  },
+  {
+    q: 'Do I need to be registered for GST?',
+    a: 'No. Quid works for both GST-registered and non-GST businesses. If you\'re not registered, all the GST fields disappear automatically. You won\'t see anything that doesn\'t apply to your situation.',
+  },
+  {
+    q: 'What happens after the one-off fee?',
+    a: 'After paying the purchase price, you pay a small annual hosting fee to keep the app running on our servers. This covers the cloud database, serverless functions, backups, and ongoing updates. If you cancel, you can export all your data at any time.',
+  },
+  {
+    q: 'Is my data secure?',
+    a: 'Yes. Quid runs on Cloudflare\'s global edge network with a Neon Postgres database. All data is stored in Australia, encrypted in transit and at rest. Sensitive credentials like Stripe keys are encrypted at the application level using AES-256-GCM before being stored.',
+  },
+  {
+    q: 'Can I import my existing data?',
+    a: 'You can import your bank transactions via CSV — any bank-exported CSV works. Existing invoices from other systems will need to be re-entered, but Quid\'s invoice creation is fast enough that this won\'t take long.',
+  },
+  {
+    q: 'Does it work on mobile?',
+    a: 'The app is responsive and works in a mobile browser. It\'s optimised for desktop use since bookkeeping is primarily a desktop task, but you can scan receipts and check your invoice status on the go.',
+  },
+  {
+    q: 'What\'s the promo code about?',
+    a: 'We\'re giving early adopters free access for their first year as a thank-you for helping grow and test Quid. If you have a promo code, enter it at signup. No credit card required during the promo period.',
+  },
+  {
+    q: 'Can I cancel anytime?',
+    a: 'Yes. You can cancel your annual hosting at any time. Before you leave, you\'ll be able to export all your invoices, expenses, and reports as CSV and PDF files. Your data is always yours.',
+  },
+];
+---
+<section id="faq" class="faq-section">
+  <div class="wrap">
+    <div class="faq-header" data-animate>
+      <div class="pill">FAQ</div>
+      <h2>Common questions</h2>
+    </div>
+
+    <div class="faq-list">
+      {faqs.map((item, i) => (
+        <details class="faq" data-animate data-delay={String((i % 3) + 1)}>
+          <summary>
+            {item.q}
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-body">{item.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding: 100px 0;
+  }
+  .faq-header {
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .faq-header h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #e8edf3;
+  }
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .faq-section { padding: 72px 0; }
+  }
+</style>

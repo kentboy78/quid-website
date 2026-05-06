@@ -1,0 +1,140 @@
+---
+---
+<section class="what-section">
+  <div class="wrap">
+    <div class="what-inner" data-animate>
+      <div class="what-badge">So what is Quid?</div>
+      <h2>
+        The bookkeeping app<br/>
+        <span class="grad">built for sole traders</span>
+      </h2>
+      <p>
+        Quid is a lean, Australian-made tool that handles everything a sole trader needs to stay on top of their money. Create invoices, track expenses, scan receipts, log vehicle trips, and get your BAS done every quarter. Nothing more, nothing less.
+      </p>
+      <div class="what-stats">
+        <div class="stat-block">
+          <span class="stat-num grad">100%</span>
+          <span class="stat-label">Australian-made</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-block">
+          <span class="stat-num" style="color:#e8892b">ATO</span>
+          <span class="stat-label">Compliant by design</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-block">
+          <span class="stat-num" style="color:#6f8cab">9</span>
+          <span class="stat-label">Powerful features</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .what-section {
+    padding: 80px 0;
+  }
+  .what-inner {
+    background: #111e2e;
+    border: 1px solid rgba(111, 140, 171, 0.15);
+    border-radius: 28px;
+    padding: 64px 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .what-inner::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(232,137,43,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .what-inner::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(45,212,167,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .what-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8b9bb4;
+    background: rgba(111,140,171,0.1);
+    border: 1px solid rgba(111,140,171,0.18);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .what-inner h2 {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: #e8edf3;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .what-inner > p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #8b9bb4;
+    max-width: 600px;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .what-stats {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .stat-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .stat-num {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+  }
+  .stat-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #8b9bb4;
+  }
+  .stat-divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(111, 140, 171, 0.18);
+  }
+  @media (max-width: 700px) {
+    .what-inner { padding: 48px 28px; }
+    .what-stats {
+      flex-direction: column;
+      gap: 24px;
+    }
+    .stat-divider { width: 40px; height: 1px; }
+  }
+</style>

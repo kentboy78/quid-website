@@ -1,0 +1,108 @@
+---
+const pains = [
+  {
+    icon: '💸',
+    heading: 'You\'re paying for features you\'ll never use',
+    body: 'Big accounting apps are built for big businesses. They\'re packed with payroll, multi-currency, team permissions, and six integration layers. You\'re a sole trader. You need invoices, expenses, and BAS. Not a second job learning software.',
+    color: 'rgba(232, 107, 107, 0.1)',
+    border: 'rgba(232, 107, 107, 0.2)',
+  },
+  {
+    icon: '🕐',
+    heading: 'Setup takes longer than the job itself',
+    body: 'Chart of accounts. Opening balances. Bank feed authorisation. Most bookkeeping apps demand hours of configuration before you can even create your first invoice. You should be running, not configuring.',
+    color: 'rgba(232, 137, 43, 0.1)',
+    border: 'rgba(232, 137, 43, 0.2)',
+  },
+  {
+    icon: '📋',
+    heading: 'BAS time is still a nightmare',
+    body: 'Every quarter, the same ritual. Dig out receipts, reconcile the bank, try to remember what was GST-free. Quid tracks everything as you go, so BAS day is just pressing a button.',
+    color: 'rgba(111, 140, 171, 0.1)',
+    border: 'rgba(111, 140, 171, 0.2)',
+  },
+];
+---
+<section class="problem-section" id="problem">
+  <div class="wrap">
+    <div class="problem-header" data-animate>
+      <div class="pill">The problem</div>
+      <h2>Other apps weren't built for you</h2>
+      <p>They were built for businesses with accountants, HR teams, and IT departments. You are the accountant, the HR team, and the IT department.</p>
+    </div>
+
+    <div class="pain-grid">
+      {pains.map((p, i) => (
+        <div class="pain-card" data-animate data-delay={String(i + 1)} style={`--card-bg: ${p.color}; --card-border: ${p.border};`}>
+          <div class="pain-icon">{p.icon}</div>
+          <h3>{p.heading}</h3>
+          <p>{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .problem-section {
+    padding: 100px 0;
+    position: relative;
+  }
+  .problem-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .problem-header h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #e8edf3;
+    margin-bottom: 16px;
+  }
+  .problem-header p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: #8b9bb4;
+  }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .pain-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .pain-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  }
+  .pain-icon {
+    font-size: 36px;
+    margin-bottom: 18px;
+    line-height: 1;
+  }
+  .pain-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e8edf3;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .pain-card p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #8b9bb4;
+  }
+  @media (max-width: 800px) {
+    .pain-grid { grid-template-columns: 1fr; }
+    .problem-section { padding: 72px 0; }
+  }
+</style>
